@@ -1,0 +1,169 @@
+/* 全局：盒子模型 + 清除默认样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    cursor: pointer;
+}
+
+/* 头部：固定定位 + 浮动 */
+.header {
+    width: 100%;
+    height: 60px;
+    background: #333;
+    position: fixed; /* 固定定位 */
+    top: 0;
+    left: 0;
+    z-index: 999;
+}
+.logo {
+    float: left;
+    color: #fff;
+    line-height: 60px;
+    margin-left: 20px;
+    font-size: 20px;
+}
+.nav {
+    float: right;
+}
+.nav li {
+    float: left;
+    color: #fff;
+    line-height: 60px;
+    padding: 0 20px;
+}
+.nav li:hover {
+    background: #555;
+}
+
+/* 主体容器：清除浮动 */
+.container {
+    width: 1200px;
+    margin: 70px auto 0;
+    overflow: hidden;
+}
+
+/* 左侧栏：相对定位 */
+.left {
+    width: 200px;
+    height: 600px;
+    float: left;
+    position: relative; /* 相对定位 */
+    padding: 20px;
+    border: 1px solid #ccc; /* 边框 */
+    background: #f5f5f5;
+}
+.left h3 { margin-bottom: 20px; }
+.left li { line-height: 2; }
+
+/* 中间栏 */
+.main {
+    width: 780px;
+    height: 600px;
+    float: left;
+    padding: 20px;
+}
+
+/* 图书卡片：父相子绝 + hover */
+.bookCard {
+    width: 150px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    position: relative; /* 父相 */
+    margin-bottom: 20px;
+}
+.bookCard img { width: 100%; }
+.tip {
+    position: absolute; /* 子绝 */
+    top: 5px;
+    right: 5px;
+    background: red;
+    color: #fff;
+    padding: 2px 6px;
+    font-size: 12px;
+}
+.bookCard:hover { box-shadow: 0 0 10px #999; }
+
+/* 热门推荐：浮动 */
+.hotList { overflow: hidden; }
+.hotItem {
+    width: 240px;
+    float: left;
+    margin: 0 10px 10px 0;
+    text-align: center;
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+.hotItem img { width: 100%; height: 80px; object-fit: cover; }
+
+/* 新书表格 */
+.newBookTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+.newBookTable th, .newBookTable td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+
+/* 右侧栏：固定定位 */
+.right {
+    width: 200px;
+    height: 400px;
+    float: right;
+    position: fixed; /* 固定定位 */
+    right: 20px;
+    top: 70px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    background: #fff3cd;
+}
+
+/* 登录弹窗 */
+.loginMask {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,.5);
+    display: none;
+}
+.loginBox {
+    width: 400px;
+    height: 300px;
+    background: #fff;
+    margin: 100px auto;
+    padding: 20px;
+    position: relative; /* 父相 */
+}
+.closeBtn {
+    position: absolute; /* 子绝 */
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+}
+.tabs { margin-bottom: 20px; }
+.tab {
+    display: inline-block;
+    width: 50%;
+    text-align: center;
+    padding: 10px;
+    border-bottom: 2px solid transparent;
+}
+.tab.active { border-color: #007bff; color: #007bff; }
+.form { display: none; }
+.form input {
+    width: 100%;
+    height: 40px;
+    margin: 10px 0;
+    padding: 0 10px;
+    border: 1px solid #ccc;
+}
+.form button {
+    width: 100%;
+    height: 40px;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    margin-top: 10px;
+}
+.regForm { display: none; }

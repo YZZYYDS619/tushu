@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+ <html lang="zh-CN">
+ <head>
+     <meta charset="UTF-8">
+     <title>实验3-图书商城</title>
+     <!-- 引入CSS：路径必须对应 -->
+     <link rel="stylesheet" href="css/lab3-2504-154-index.css">
+ </head>
+ <body>
+     <!-- 1. 头部：固定定位 + 浮动布局 -->
+     <div class="header">
+         <div class="logo">图书商城</div>
+         <ul class="nav">
+             <li>首页</li>
+             <li>图书分类</li>
+             <li>新书上架</li>
+             <li class="loginBtn">登录/注册</li>
+         </ul>
+     </div>
+     <!-- 2. 主体：浮动三栏布局 -->
+     <div class="container">
+         <!-- 左侧栏：相对定位 -->
+         <div class="left">
+             <h3>图书分类</h3>
+             <ul>
+                 <li>文学小说</li>
+                 <li>计算机</li>
+                 <li>经管励志</li>
+                 <li>少儿读物</li>
+             </ul>
+         </div>
+         <!-- 中间栏 -->
+         <div class="main">
+             <!-- 图书展示：父相子绝 + hover悬浮 -->
+             <div class="bookCard">
+                 <img src="img/book.jpg" alt="图书封面">
+                 <span class="tip">精选</span>
+             </div>
+             <!-- 热门推荐：浮动排列 -->
+             <div class="hotList">
+                 <div class="hotItem"><img src="img/hot1.jpg" alt="热门1"><p>热门推荐1</p></div>
+                 <div class="hotItem"><img src="img/hot2.jpg" alt="热门2"><p>热门推荐2</p></div>
+                 <div class="hotItem"><img src="img/hot3.jpg" alt="热门3"><p>热门推荐3</p></div>
+             </div>
+             <!-- 新书上市：Table布局 -->
+             <table class="newBookTable">
+                 <tr>
+                     <th>书名</th>
+                     <th>作者</th>
+                     <th>价格</th>
+                 </tr>
+                 <tr>
+                     <td>Web前端开发</td>
+                     <td>张三</td>
+                     <td>59元</td>
+                 </tr>
+             </table>
+         </div>
+         <!-- 右侧栏：固定定位 -->
+         <div class="right">
+             <h3>限时促销</h3>
+             <p>全场图书8折</p>
+         </div>
+     </div>
+     <!-- 3. 登录弹窗：父相子绝 + 无跳转 -->
+     <div class="loginMask" id="loginMask">
+         <div class="loginBox">
+             <span class="closeBtn">&times;</span>
+             <div class="tabs">
+                 <span class="tab active" data-type="login">登录</span>
+                 <span class="tab" data-type="reg">注册</span>
+             </div>
+             <!-- 登录表单 -->
+             <div class="form loginForm">
+                 <input type="text" id="loginUser" placeholder="用户名">
+                 <input type="password" id="loginPwd" placeholder="密码">
+                 <button onclick="login()">登录</button>
+             </div>
+             <!-- 注册表单 -->
+             <div class="form regForm">
+                 <input type="text" id="regUser" placeholder="用户名">
+                 <input type="password" id="regPwd" placeholder="密码">
+                 <button onclick="reg()">注册</button>
+             </div>
+         </div>
+     </div>
+     <script>
+         // 弹窗显示隐藏
+         document.querySelector('.loginBtn').onclick = () => document.getElementById('loginMask').style.display = 'block';
+         document.querySelector('.closeBtn').onclick = () => document.getElementById('loginMask').style.display = 'none';
+         // 表单切换
+         const tabs = document.querySelectorAll('.tab');
+         const forms = document.querySelectorAll('.form');
+         tabs.forEach(tab => {
+             tab.onclick = () => {
+                 tabs.forEach(t => t.classList.remove('active'));
+                 forms.forEach(f => f.style.display = 'none');
+                 tab.classList.add('active');
+                 document.querySelector(`.${tab.dataset.type}Form`).style.display = 'block';
+             };
+         });
+         // 本地存储注册
+         function reg() {
+             const user = document.getElementById('regUser').value;
+             const pwd = document.getElementById('regPwd').value;
+             if(!user || !pwd) return alert('不能为空');
+             let users = JSON.parse(localStorage.getItem('users')) || [];
+             if(users.some(u => u.user === user)) return alert('账号已存在');
+             users.push({user, pwd});
+             localStorage.setItem('users', JSON.stringify(users));
+             alert('注册成功');
+             tabs[0].click(); // 切回登录
+         }
+         // 本地存储登录
+         function login() {
+             const user = document.getElementById('loginUser').value;
+             const pwd = document.getElementById('loginPwd').value;
+             let users = JSON.parse(localStorage.getItem('users')) || [];
+             const isOk = users.some(u => u.user === user && u.pwd === pwd);
+             if(isOk) {
+                 alert('登录成功');
+                 document.getElementById('loginMask').style.display = 'none';
+             } else {
+                 alert('账号或密码错误');
+             }
+         }
+     </script>
+ </body>
+</html>
